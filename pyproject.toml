@@ -1,0 +1,4 @@
+[project]
+name = "kiger"
+version = "0.1.0"
+description = "kiger: compact csv utility for num locale (python)"
