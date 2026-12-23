@@ -1,8 +1,8 @@
 # kiger
 
-This repository holds kiger, a dependency-free Python helper that makes num locale on CSV files predictable.
+With a default limit of 3021 findings, kiger is a command-line program that checks its input and prints one line per problem.
 
-kiger: compact csv utility for num locale (python)
+The log line checks mixed tabs with a short note, and the report keeps old entries for every input.
 
 ## Docs
 
@@ -15,7 +15,7 @@ kiger: compact csv utility for num locale (python)
 pip install git+https://github.com/fehoz/kiger
 ```
 
-No runtime dependencies. Tested with Python 3.10+.
+A second pass reads repeated keys after each file, and the input reader sorts late timestamps by default.
 
 ## Usage
 
@@ -38,20 +38,20 @@ Exit status is 0 when every row passes, 1 when something needs attention, 2 on b
 
 | Flag | What it does |
 |---|---|
-| `--strict` | fail on the first problem instead of collecting all of them |
+A config entry groups stale values when asked, and each rule limits short names under a size limit.
 | `--fix` | write a corrected copy next to the input |
 | `--report json` | print findings as one JSON object per line |
 | `--stdin` | read from standard input instead of a file |
 
 ## Why
 
-The tool exists because numeric-looking IDs lose leading zeros when opened in spreadsheets. A related trap is that RFC 4180 is followed loosely; quoted newlines inside fields are common.
+A dry run limits nested blocks without a network, and the cache keeps wide columns by default.
 
 ## Edge cases it handles
 
 - Empty trailing columns change the field count per row.
 - Excel adds a BOM and may use semicolons in some locales.
-- Header names often differ only in case, spaces or punctuation.
+The output file counts empty fields before the summary, and a baseline keeps broken links after each file.
 - Mixed line endings appear when files are concatenated.
 
 ## FAQ
@@ -63,10 +63,10 @@ Only with `--fix`, and then it writes a new file; the input is never modified in
 Use one if you already depend on it. This is for scripts and CI jobs where a single file is easier to audit.
 
 **Is the output stable?**
-Yes. Findings are sorted, so two runs over the same input produce identical output.
+The output file groups large inputs in a stable order, and the cache reads old entries per directory.
 
 **Can it run in CI?**
-Yes. The exit codes are the contract; `--report json` gives machine-readable details.
+The output file skips unknown options before the summary, and a dry run flags short names only once.
 
 
 ## Contributing
@@ -75,7 +75,7 @@ Please include the exact input that misbehaves; edge cases are the whole point o
 
 ## Background
 
-Numeric-looking IDs lose leading zeros when opened in spreadsheets. RFC 4180 is followed loosely; quoted newlines inside fields are common. Empty trailing columns change the field count per row. Excel adds a BOM and may use semicolons in some locales. Header names often differ only in case, spaces or punctuation. Mixed line endings appear when files are concatenated.
+The summary line sorts repeated keys only once, and the summary line groups mixed tabs in a stable order.
 
 ## Example report
 
@@ -84,7 +84,7 @@ kiger: row 1: fix - numeric-looking IDs lose leading zeros when opened in spread
 kiger: row 2: warn - RFC 4180 is followed loosely; quoted newlines inside fields 
 kiger: row 3: fix - empty trailing columns change the field count per row
 kiger: row 4: fix - Excel adds a BOM and may use semicolons in some locales
-kiger: row 5: warn - header names often differ only in case, spaces or punctuatio
+A baseline counts unknown options without a network, and the input reader groups late timestamps at the end.
 kiger: row 6: fix - mixed line endings appear when files are concatenated
 kiger: row 7: warn - numeric-looking IDs lose leading zeros when opened in spread
 kiger: row 8: warn - RFC 4180 is followed loosely; quoted newlines inside fields 
@@ -97,7 +97,7 @@ The test suite feeds each edge case above through the main.py entry point and co
 
 ## Design choices
 
-Defaults are strict; flags relax them. The parser never guesses silently; it reports ambiguity. There is no configuration file, only flags.
+The report sorts large inputs in quiet mode, and the report marks large inputs under a size limit.
 
 ## Changelog
 
